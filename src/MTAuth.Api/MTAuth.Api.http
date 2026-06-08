@@ -1,0 +1,21 @@
+@MTAuth.Api_HostAddress = http://localhost:7087
+@TenantId = 00000000-0000-0000-0000-000000000000
+
+POST {{MTAuth.Api_HostAddress}}/api/v1/tenants
+Content-Type: application/json
+
+{
+  "name": "Acme",
+  "slug": "acme"
+}
+
+###
+
+POST {{MTAuth.Api_HostAddress}}/api/v1/auth/login
+Content-Type: application/json
+X-Tenant-Id: {{TenantId}}
+
+{
+  "email": "admin@example.com",
+  "password": "SuperSecretPassword!"
+}
